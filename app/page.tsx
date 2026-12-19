@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProofBar from "@/components/ProofBar";
 import Platforms from "@/components/Platforms";
+import TechStack from "@/components/TechStack";
 import Capabilities from "@/components/Capabilities";
 import Process from "@/components/Process";
 import ContactCta from "@/components/ContactCta";
@@ -22,6 +23,7 @@ export default function Home() {
         <Hero whatsAppUrl={WA_URL} />
         <ProofBar />
         <Platforms />
+        <TechStack />
         <Capabilities />
         <Process />
         <ContactCta baseWhatsApp={WHATSAPP_NUMBER} />

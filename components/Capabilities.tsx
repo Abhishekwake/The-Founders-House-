@@ -1,55 +1,72 @@
 import {
-  Database,
-  Globe,
   Smartphone,
-  CreditCard,
-  FileText,
-  BarChart3,
+  Globe,
+  Palette,
+  Sparkles,
+  Cloud,
+  Cpu,
+  ShieldCheck,
+  Layers,
+  ArrowRight,
 } from "lucide-react";
 import Reveal from "./Reveal";
 
-const capabilities = [
+const services = [
   {
-    icon: Database,
-    title: "Custom Business Software",
+    icon: Smartphone,
+    title: "App Development",
     description:
-      "Admin panels, billing tools, and internal dashboards built around how your team works every day.",
-    tags: ["Staff Roles", "Inventory", "Multi-Branch", "Activity Logs"],
+      "Android and iOS mobile apps built for bookings, live tracking, rewards, and smooth daily customer use.",
+    tags: ["Native Apps", "Cross-Platform", "App Testing", "Play Store Launch"],
   },
   {
     icon: Globe,
-    title: "Websites and Web Apps",
+    title: "Web Development",
     description:
-      "Fast, mobile-friendly websites, booking pages, and customer portals that help bring in more orders.",
-    tags: ["Company Sites", "Booking Pages", "QR Menus", "SEO Friendly"],
+      "Fast, mobile-friendly websites, billing software, and customer portals that help bring in more orders.",
+    tags: ["Business Sites", "Web Apps", "QR Ordering", "SEO Ready"],
   },
   {
-    icon: Smartphone,
-    title: "Mobile App Development",
+    icon: Palette,
+    title: "UI / UX Design",
     description:
-      "Easy-to-use Android and iOS apps for customer bookings, order tracking, rewards, and field teams.",
-    tags: ["Android", "iOS", "Loyalty Points", "Live Tracking"],
+      "Clear screens, clickable prototypes, and simple user flows so your customers and staff need zero training.",
+    tags: ["Wireframes", "Prototypes", "Visual Design", "Responsive UI"],
   },
   {
-    icon: CreditCard,
-    title: "Payments and WhatsApp Alerts",
+    icon: Sparkles,
+    title: "Data and AI Solutions",
     description:
-      "Smooth online checkout, instant WhatsApp confirmations, thermal receipt printing, and GST-ready bills.",
-    tags: ["Razorpay", "WhatsApp Updates", "Receipt Printers", "GST Billing"],
+      "Smart dashboards, AI assistants, and clear sales reports that turn daily numbers into better decisions.",
+    tags: ["Analytics", "AI Workflows", "Sales Reports", "Forecasting"],
   },
   {
-    icon: FileText,
-    title: "Paperwork Automation",
+    icon: Cloud,
+    title: "Cloud and DevOps",
     description:
-      "Enter details once and automatically create PDF invoices, lorry receipts, quotes, and approval slips.",
-    tags: ["PDF Invoices", "Lorry Receipts", "Quotations", "Auto Alerts"],
+      "Reliable cloud hosting, automated updates, and uptime monitoring so your product stays fast as you grow.",
+    tags: ["Cloud Setup", "CI/CD Pipelines", "Migrations", "Monitoring"],
   },
   {
-    icon: BarChart3,
-    title: "Sales and Profit Reports",
+    icon: Cpu,
+    title: "Automation and IoT",
     description:
-      "See daily sales, pending payments, and branch profits clearly without spending hours in Excel.",
-    tags: ["Daily Sales", "Pending Dues", "Branch Profit", "Excel Export"],
+      "Connect receipt printers, WhatsApp alerts, PDF invoices, and smart devices to cut repetitive manual work.",
+    tags: ["WhatsApp API", "Thermal Print", "Auto PDFs", "Smart Devices"],
+  },
+  {
+    icon: ShieldCheck,
+    title: "Cyber Security",
+    description:
+      "Role-based access, encrypted customer records, activity logs, and safe backups to protect your business data.",
+    tags: ["Staff Roles", "Encryption", "Audit Logs", "Data Backups"],
+  },
+  {
+    icon: Layers,
+    title: "System Design",
+    description:
+      "Clean databases, fast APIs, and multi-branch architectures built to handle real customers and scale cleanly.",
+    tags: ["API Design", "Multi-Tenant", "Performance", "Scalability"],
   },
 ];
 
@@ -60,27 +77,33 @@ export default function Capabilities() {
         <Reveal>
           <h2 className="section-h2">Our services.</h2>
           <p className="section-lead">
-            We handle the design, coding, and launch so you get reliable software that works from day one.
+            Everything you need to go from idea to live software, designed, built, and supported under one roof.
           </p>
         </Reveal>
 
         <div className="capabilities-list">
-          {capabilities.map((cap, idx) => {
-            const Icon = cap.icon;
+          {services.map((service, idx) => {
+            const Icon = service.icon;
             return (
-              <Reveal key={cap.title} delayMs={(idx % 2) * 70}>
+              <Reveal key={service.title} delayMs={(idx % 2) * 55}>
                 <div className="capability-row">
                   <div className="capability-icon" aria-hidden="true">
                     <Icon size={19} strokeWidth={1.75} />
                   </div>
-                  <div>
-                    <h3 className="capability-title">{cap.title}</h3>
-                    <p className="capability-desc">{cap.description}</p>
+                  <div className="capability-body">
+                    <h3 className="capability-title">{service.title}</h3>
+                    <p className="capability-desc">{service.description}</p>
                     <div className="capability-tags">
-                      {cap.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
+                      {service.tags.map((tag) => (
+                        <span key={tag} className="service-tag">
+                          {tag}
+                        </span>
                       ))}
                     </div>
+                    <a href="#contact" className="inline-link service-link">
+                      <span>Discuss</span>
+                      <ArrowRight size={14} />
+                    </a>
                   </div>
                 </div>
               </Reveal>
