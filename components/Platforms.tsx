@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import CardSpotlight from "./CardSpotlight";
+import StickyStackEnhancer from "./StickyStackEnhancer";
 
 interface ProductItem {
   id: string;
@@ -191,11 +192,17 @@ export default function Platforms() {
           </div>
         </Reveal>
 
-        <div className="products-stack">
+        <StickyStackEnhancer containerId="products-stack" depsKey={filter} />
+
+        <div id="products-stack" className="products-stack">
           {filtered.map((item, idx) => {
             const isExternal = item.link.startsWith("http");
             return (
-              <Reveal key={item.id} delayMs={Math.min(idx * 45, 120)}>
+              <div
+                key={item.id}
+                className="product-stack-slot"
+                style={{ "--stack-idx": idx } as React.CSSProperties}
+              >
                 <article id={item.id} className="surface-card flagship-card">
                   <div className="flagship-copy">
                     <div className="product-meta-top">
@@ -226,7 +233,7 @@ export default function Platforms() {
                     <ProductMedia product={item} priority={idx === 0} />
                   </div>
                 </article>
-              </Reveal>
+              </div>
             );
           })}
         </div>
