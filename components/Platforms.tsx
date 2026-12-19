@@ -205,7 +205,7 @@ function ProductMedia({
     return (
       <div
         className={frameClass}
-        style={{ backgroundColor: salonView === "ui" ? "#fff6f8" : "#0b0a09" }}
+        style={{ backgroundColor: salonView === "ui" ? "#fff6f8" : "var(--bg)" }}
       >
         <img
           src={product.image}
@@ -226,7 +226,7 @@ function ProductMedia({
   }
 
   return (
-    <div className={frameClass} style={{ backgroundColor: product.imageBg || "#0b0a09" }}>
+    <div className={frameClass} style={{ backgroundColor: product.imageBg || "var(--bg)" }}>
       <img
         src={product.image}
         alt={product.imageAlt || product.name}
@@ -301,7 +301,7 @@ export default function Platforms() {
                   <div className="feature-chips" style={{ marginTop: "4px" }}>
                     {flagshipProduct.features.map((feat) => (
                       <span key={feat} className="feature-chip">
-                        <Check size={12} color="#ff6a00" />
+                        <Check size={12} color="var(--accent)" />
                         <span>{feat}</span>
                       </span>
                     ))}
@@ -370,7 +370,7 @@ export default function Platforms() {
                       <div className="feature-chips">
                         {item.features.map((feat) => (
                           <span key={feat} className="feature-chip">
-                            <Check size={12} color="#ff6a00" />
+                            <Check size={12} color="var(--accent)" />
                             <span>{feat}</span>
                           </span>
                         ))}

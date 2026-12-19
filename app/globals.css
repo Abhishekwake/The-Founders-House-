@@ -1,5 +1,6 @@
-:root {
-  /* Palette: Warm Carbon + Single Locked Brand Ember Accent */
+:root,
+[data-theme="dark"] {
+  /* Dark Palette: Warm Carbon + Single Locked Brand Ember Accent */
   --bg: #0b0a09;
   --surface: #131110;
   --surface-elevated: #181513;
@@ -19,6 +20,34 @@
   --ink-muted: #b5afa6;
   --ink-dim: #8c867d;
 
+  /* Theme-aware surfaces & rings */
+  --nav-scrolled-bg: rgba(11, 10, 9, 0.86);
+  --drawer-bg: rgba(14, 12, 11, 0.96);
+  --hero-scrim: radial-gradient(
+    ellipse 52% 48% at 50% 48%,
+    rgba(11, 10, 9, 0.62) 0%,
+    rgba(11, 10, 9, 0.28) 55%,
+    rgba(11, 10, 9, 0.12) 100%
+  );
+  --hero-spot: rgba(255, 106, 0, 0.14);
+  --hero-spot-mid: rgba(255, 106, 0, 0.03);
+  --hero-chip-bg: rgba(11, 10, 9, 0.62);
+  --hero-sec-bg: rgba(11, 10, 9, 0.56);
+  --ring-subtle: rgba(245, 242, 237, 0.08);
+  --ring-mid: rgba(245, 242, 237, 0.12);
+  --ring-strong: rgba(245, 242, 237, 0.16);
+  --ring-hover: rgba(245, 242, 237, 0.28);
+  --card-inset: rgba(245, 242, 237, 0.045);
+  --card-inset-hover: rgba(245, 242, 237, 0.08);
+  --card-shadow: rgba(0, 0, 0, 0.78);
+  --card-spot: rgba(255, 106, 0, 0.075);
+  --btn-sec-bg: rgba(245, 242, 237, 0.02);
+  --browser-bar-bg: #181614;
+  --browser-dot: rgba(245, 242, 237, 0.22);
+  --phone-stage-bg: linear-gradient(160deg, #161412 0%, #0d0c0b 100%);
+  --contact-bg: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+  --brand-mark-bg: #181513;
+
   /* Typography */
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -28,7 +57,7 @@
   --r-media: 10px;
   --r-pill: 999px;
 
-  /* Emil Kowalski UI Curves (fast exit, crisp settle, zero sluggish drift) */
+  /* Emil Kowalski UI Curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
@@ -38,6 +67,57 @@
   /* Z-index scale */
   --z-nav: 40;
   --z-drawer: 50;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Light Palette: Crisp Warm Off-White + High-Contrast Brand Ember */
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-elevated: #f2f0eb;
+  --surface-soft: rgba(20, 18, 16, 0.04);
+
+  --line: rgba(20, 18, 16, 0.09);
+  --line-strong: rgba(20, 18, 16, 0.16);
+
+  /* Slightly deepened accent for strong WCAG AA contrast on white */
+  --accent: #e05800;
+  --accent-hover: #c94e00;
+  --accent-soft: rgba(224, 88, 0, 0.1);
+  --accent-ink: #ffffff;
+
+  /* Text Hierarchy (charcoal, WCAG AA/AAA) */
+  --ink: #141210;
+  --ink-muted: #524d46;
+  --ink-dim: #6e675e;
+
+  --nav-scrolled-bg: rgba(248, 247, 244, 0.88);
+  --drawer-bg: rgba(255, 255, 255, 0.97);
+  --hero-scrim: radial-gradient(
+    ellipse 54% 48% at 50% 48%,
+    rgba(248, 247, 244, 0.72) 0%,
+    rgba(248, 247, 244, 0.36) 55%,
+    rgba(248, 247, 244, 0.06) 100%
+  );
+  --hero-spot: rgba(224, 88, 0, 0.1);
+  --hero-spot-mid: rgba(224, 88, 0, 0.025);
+  --hero-chip-bg: rgba(255, 255, 255, 0.78);
+  --hero-sec-bg: rgba(255, 255, 255, 0.72);
+  --ring-subtle: rgba(20, 18, 16, 0.08);
+  --ring-mid: rgba(20, 18, 16, 0.12);
+  --ring-strong: rgba(20, 18, 16, 0.16);
+  --ring-hover: rgba(20, 18, 16, 0.28);
+  --card-inset: rgba(255, 255, 255, 0.9);
+  --card-inset-hover: rgba(255, 255, 255, 1);
+  --card-shadow: rgba(20, 18, 16, 0.14);
+  --card-spot: rgba(224, 88, 0, 0.06);
+  --btn-sec-bg: rgba(255, 255, 255, 0.7);
+  --browser-bar-bg: #ebe8e2;
+  --browser-dot: rgba(20, 18, 16, 0.2);
+  --phone-stage-bg: linear-gradient(160deg, #edeae4 0%, #e4e0d8 100%);
+  --contact-bg: linear-gradient(180deg, #ffffff 0%, #f4f2ed 100%);
+  --brand-mark-bg: #141210;
 }
 
 *,
@@ -213,9 +293,9 @@ button {
 }
 
 .btn-secondary {
-  background-color: rgba(245, 242, 237, 0.02);
+  background-color: var(--btn-sec-bg);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.16);
+  box-shadow: inset 0 0 0 1px var(--ring-strong);
 }
 
 .btn-lg {
@@ -254,7 +334,7 @@ button {
 }
 
 .site-header.scrolled {
-  background-color: rgba(11, 10, 9, 0.86);
+  background-color: var(--nav-scrolled-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom-color: var(--line);
@@ -283,8 +363,8 @@ button {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background-color: var(--surface-elevated);
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.12);
+  background-color: var(--brand-mark-bg);
+  box-shadow: inset 0 0 0 1px var(--ring-mid);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -327,6 +407,53 @@ button {
   flex-shrink: 0;
 }
 
+/* Theme Toggle Button (rotating crossfade icon) */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  border: none;
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ring-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    background-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+.theme-icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 280ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+.theme-icon-show {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-icon-hide {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.5);
+}
+
 .mobile-menu-btn {
   display: none;
   align-items: center;
@@ -335,7 +462,7 @@ button {
   height: 44px;
   border-radius: var(--r-pill);
   border: none;
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.16);
+  box-shadow: inset 0 0 0 1px var(--ring-strong);
   background-color: var(--surface);
   color: var(--ink);
   cursor: pointer;
@@ -353,7 +480,7 @@ button {
   left: 0;
   right: 0;
   z-index: var(--z-drawer);
-  background-color: rgba(14, 12, 11, 0.96);
+  background-color: var(--drawer-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--line);
@@ -417,8 +544,8 @@ button {
   inset: 0;
   background: radial-gradient(
     560px circle at var(--px, 50%) var(--py, 36%),
-    rgba(255, 106, 0, 0.14) 0%,
-    rgba(255, 106, 0, 0.03) 42%,
+    var(--hero-spot) 0%,
+    var(--hero-spot-mid) 42%,
     transparent 70%
   );
   pointer-events: none;
@@ -428,12 +555,7 @@ button {
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 52% 48% at 50% 48%,
-    rgba(11, 10, 9, 0.62) 0%,
-    rgba(11, 10, 9, 0.28) 55%,
-    rgba(11, 10, 9, 0.12) 100%
-  );
+  background: var(--hero-scrim);
   pointer-events: none;
   z-index: 2;
 }
@@ -453,13 +575,13 @@ button {
   padding: 6px 14px;
   border-radius: var(--r-pill);
   box-shadow: inset 0 0 0 1px rgba(255, 106, 0, 0.34);
-  background-color: rgba(11, 10, 9, 0.62);
+  background-color: var(--hero-chip-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .hero-secondary-glass {
-  background-color: rgba(11, 10, 9, 0.56);
+  background-color: var(--hero-sec-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -618,7 +740,7 @@ button {
   color: var(--ink-muted);
   background-color: transparent;
   border: none;
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.12);
+  box-shadow: inset 0 0 0 1px var(--ring-mid);
   cursor: pointer;
   transition:
     background-color 160ms var(--ease-out),
@@ -647,9 +769,9 @@ button {
   background-color: var(--surface);
   border-radius: var(--r-card);
   box-shadow:
-    0 0 0 1px rgba(245, 242, 237, 0.08),
-    inset 0 1px 0 rgba(245, 242, 237, 0.045),
-    0 20px 44px -28px rgba(0, 0, 0, 0.78);
+    0 0 0 1px var(--ring-subtle),
+    inset 0 1px 0 var(--card-inset),
+    0 20px 44px -28px var(--card-shadow);
   transition:
     box-shadow 220ms var(--ease-out),
     background-color 220ms var(--ease-out);
@@ -661,7 +783,7 @@ button {
   inset: 0;
   background: radial-gradient(
     380px circle at var(--cx, 50%) var(--cy, 50%),
-    rgba(255, 106, 0, 0.075) 0%,
+    var(--card-spot) 0%,
     transparent 62%
   );
   opacity: 0;
@@ -770,7 +892,7 @@ button {
   font-weight: 500;
   color: var(--ink-muted);
   background-color: var(--surface-soft);
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.08);
+  box-shadow: inset 0 0 0 1px var(--ring-subtle);
 }
 
 /* Arrow nudge uses GPU transform (never animates flex gap) */
@@ -797,7 +919,7 @@ button {
   padding: 3px;
   border-radius: var(--r-pill);
   background-color: var(--bg);
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.1);
+  box-shadow: inset 0 0 0 1px var(--ring-mid);
 }
 
 .view-switch-btn {
@@ -833,7 +955,7 @@ button {
   border-radius: var(--r-media);
   overflow: hidden;
   background-color: var(--bg);
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.1);
+  box-shadow: inset 0 0 0 1px var(--ring-mid);
 }
 
 .visual-frame::after {
@@ -841,7 +963,7 @@ button {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.1);
+  box-shadow: inset 0 0 0 1px var(--ring-mid);
   pointer-events: none;
   z-index: 4;
 }
@@ -884,7 +1006,7 @@ button {
 .browser-toolbar {
   height: 28px;
   flex-shrink: 0;
-  background-color: #181614;
+  background-color: var(--browser-bar-bg);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -901,7 +1023,7 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: rgba(245, 242, 237, 0.2);
+  background-color: var(--browser-dot);
 }
 
 .browser-url {
@@ -911,7 +1033,7 @@ button {
 }
 
 .phone-stage {
-  background: linear-gradient(160deg, #161412 0%, #0d0c0b 100%);
+  background: var(--phone-stage-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -989,7 +1111,7 @@ button {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.1);
+  box-shadow: inset 0 0 0 1px var(--ring-mid);
   background-color: var(--surface);
   color: var(--accent);
   display: flex;
@@ -1065,11 +1187,11 @@ button {
 /* Contact Panel */
 .contact-panel {
   border-radius: var(--r-card);
-  background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+  background: var(--contact-bg);
   box-shadow:
-    0 0 0 1px rgba(245, 242, 237, 0.14),
-    inset 0 1px 0 rgba(245, 242, 237, 0.06),
-    0 28px 60px -32px rgba(0, 0, 0, 0.85);
+    0 0 0 1px var(--ring-strong),
+    inset 0 1px 0 var(--card-inset),
+    0 28px 60px -32px var(--card-shadow);
   padding: clamp(36px, 6vw, 72px);
   text-align: center;
   display: flex;
@@ -1093,7 +1215,7 @@ button {
   font-size: 13.5px;
   font-weight: 600;
   border: none;
-  box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.15);
+  box-shadow: inset 0 0 0 1px var(--ring-strong);
   background-color: transparent;
   color: var(--ink-muted);
   cursor: pointer;
@@ -1206,7 +1328,12 @@ button {
 
   .btn-secondary:hover {
     background-color: var(--surface-soft);
-    box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.28);
+    box-shadow: inset 0 0 0 1px var(--ring-hover);
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--surface-elevated);
+    box-shadow: inset 0 0 0 1px var(--ring-hover);
   }
 
   .nav-link:hover,
@@ -1225,20 +1352,20 @@ button {
 
   .filter-pill:hover:not(.active) {
     color: var(--ink);
-    box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.24);
+    box-shadow: inset 0 0 0 1px var(--ring-hover);
   }
 
   .topic-pill:hover:not(.active) {
     color: var(--ink);
-    box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.28);
+    box-shadow: inset 0 0 0 1px var(--ring-hover);
   }
 
   .surface-card:hover {
     background-color: var(--surface-elevated);
     box-shadow:
-      0 0 0 1px rgba(245, 242, 237, 0.16),
-      inset 0 1px 0 rgba(245, 242, 237, 0.08),
-      0 24px 52px -28px rgba(0, 0, 0, 0.85);
+      0 0 0 1px var(--ring-strong),
+      inset 0 1px 0 var(--card-inset-hover),
+      0 24px 52px -28px var(--card-shadow);
   }
 
   .surface-card:hover::before {
@@ -1467,7 +1594,7 @@ button {
     padding: 6px 12px;
     border-radius: var(--r-pill);
     background-color: var(--surface-soft);
-    box-shadow: inset 0 0 0 1px rgba(245, 242, 237, 0.09);
+    box-shadow: inset 0 0 0 1px var(--ring-subtle);
     font-size: 12.5px;
   }
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 interface NavbarProps {
   whatsAppUrl: string;
@@ -64,6 +65,8 @@ export default function Navbar({ whatsAppUrl }: NavbarProps) {
           </nav>
 
           <div className="nav-actions">
+            <ThemeToggle />
+
             <a
               href={whatsAppUrl}
               target="_blank"

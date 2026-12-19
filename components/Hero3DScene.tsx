@@ -165,6 +165,7 @@ export default function Hero3DScene() {
     let geo = buildGeometry(compact);
     let projected: Projected[] = new Array(geo.vertices.length);
 
+    let isLight = document.documentElement.getAttribute("data-theme") === "light";
     let rafId = 0;
     let isVisible = true;
     let isTabActive = !document.hidden;
@@ -222,8 +223,8 @@ export default function Hero3DScene() {
 
       // Subtle warm center core halo drawn cheaply on canvas
       const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, fov * 0.95);
-      coreGrad.addColorStop(0, "rgba(255, 106, 0, 0.14)");
-      coreGrad.addColorStop(0.45, "rgba(255, 106, 0, 0.04)");
+      coreGrad.addColorStop(0, isLight ? "rgba(224, 88, 0, 0.12)" : "rgba(255, 106, 0, 0.14)");
+      coreGrad.addColorStop(0.45, isLight ? "rgba(224, 88, 0, 0.035)" : "rgba(255, 106, 0, 0.04)");
       coreGrad.addColorStop(1, "rgba(255, 106, 0, 0)");
       ctx.fillStyle = coreGrad;
       ctx.beginPath();
@@ -268,16 +269,24 @@ export default function Hero3DScene() {
         const depth = Math.max(0, Math.min(1, (avgZ + 2.6) / 5.2));
 
         if (e.kind === "outer") {
-          ctx.strokeStyle = `rgba(245, 242, 237, ${0.06 + depth * 0.22})`;
+          ctx.strokeStyle = isLight
+            ? `rgba(20, 18, 16, ${0.08 + depth * 0.2})`
+            : `rgba(245, 242, 237, ${0.06 + depth * 0.22})`;
           ctx.lineWidth = 0.7 + depth * 0.65;
         } else if (e.kind === "inner") {
-          ctx.strokeStyle = `rgba(255, 106, 0, ${0.18 + depth * 0.5})`;
+          ctx.strokeStyle = isLight
+            ? `rgba(224, 88, 0, ${0.22 + depth * 0.48})`
+            : `rgba(255, 106, 0, ${0.18 + depth * 0.5})`;
           ctx.lineWidth = 0.9 + depth * 0.85;
         } else if (e.kind === "strut") {
-          ctx.strokeStyle = `rgba(255, 130, 40, ${0.05 + depth * 0.14})`;
+          ctx.strokeStyle = isLight
+            ? `rgba(224, 88, 0, ${0.06 + depth * 0.15})`
+            : `rgba(255, 130, 40, ${0.05 + depth * 0.14})`;
           ctx.lineWidth = 0.65;
         } else {
-          ctx.strokeStyle = `rgba(255, 106, 0, ${0.04 + depth * 0.16})`;
+          ctx.strokeStyle = isLight
+            ? `rgba(224, 88, 0, ${0.06 + depth * 0.16})`
+            : `rgba(255, 106, 0, ${0.04 + depth * 0.16})`;
           ctx.lineWidth = 0.6 + depth * 0.45;
         }
 
@@ -292,7 +301,9 @@ export default function Hero3DScene() {
         const p = projected[i];
         const depth = Math.max(0, Math.min(1, (p.z + 2.0) / 4.0));
         const r = 1.6 + depth * 2.1;
-        ctx.fillStyle = `rgba(245, 242, 237, ${0.28 + depth * 0.6})`;
+        ctx.fillStyle = isLight
+          ? `rgba(20, 18, 16, ${0.24 + depth * 0.5})`
+          : `rgba(245, 242, 237, ${0.28 + depth * 0.6})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fill();
@@ -303,7 +314,9 @@ export default function Hero3DScene() {
         const p = projected[i];
         const depth = Math.max(0, Math.min(1, (p.z + 1.2) / 2.4));
         const r = 2.0 + depth * 2.2;
-        ctx.fillStyle = `rgba(255, 120, 26, ${0.5 + depth * 0.5})`;
+        ctx.fillStyle = isLight
+          ? `rgba(224, 88, 0, ${0.52 + depth * 0.45})`
+          : `rgba(255, 120, 26, ${0.5 + depth * 0.5})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fill();
@@ -317,8 +330,8 @@ export default function Hero3DScene() {
         const isEmber = i % 3 === 0;
         const r = (0.9 + depth * 1.6) * (isEmber ? 1.2 : 1);
         ctx.fillStyle = isEmber
-          ? `rgba(255, 106, 0, ${(0.22 + depth * 0.52) * twinkle})`
-          : `rgba(245, 242, 237, ${(0.14 + depth * 0.35) * twinkle})`;
+          ? `rgba(${isLight ? "224, 88, 0" : "255, 106, 0"}, ${(0.22 + depth * 0.52) * twinkle})`
+          : `rgba(${isLight ? "20, 18, 16" : "245, 242, 237"}, ${(0.12 + depth * 0.28) * twinkle})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fill();
@@ -380,6 +393,17 @@ export default function Hero3DScene() {
       { threshold: 0.01 }
     );
 
+    const themeObserver = new MutationObserver(() => {
+      isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (prefersReduced || !rafId) {
+        drawFrame(0);
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     resize();
     drawFrame(0);
     observer.observe(canvas);
@@ -393,6 +417,7 @@ export default function Hero3DScene() {
     return () => {
       stopLoop();
       observer.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerleave", onPointerLeave);

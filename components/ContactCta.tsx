@@ -64,15 +64,15 @@ export default function ContactCta({ baseWhatsApp }: ContactCtaProps) {
 
             <div className="contact-meta">
               <span className="contact-meta-item">
-                <Check size={14} color="#ff6a00" />
+                <Check size={14} color="var(--accent)" />
                 <span>Direct reply on WhatsApp</span>
               </span>
               <span className="contact-meta-item">
-                <Check size={14} color="#ff6a00" />
+                <Check size={14} color="var(--accent)" />
                 <span>Clear fixed pricing</span>
               </span>
               <span className="contact-meta-item">
-                <Check size={14} color="#ff6a00" />
+                <Check size={14} color="var(--accent)" />
                 <span>Weekly live previews</span>
               </span>
             </div>
