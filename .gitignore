@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# TypeScript build cache
+tsconfig.tsbuildinfo
+
+# Environment variables & Vercel local metadata
+.env
+.env.*
+!.env.example
+.vercel/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Nested unrelated repos
+luxflow-site/
+Portfolio Web/
+
+# Raw local product media (contains unedited client screenshots)
+Our Products Work/
+THE_FOUNDER_HOUSE_PORTFOLIO.pdf
+TFH Logo.jpg.jpeg
+
+# Unused large assets in public/
+public/assets/moon-glow-bg.jpg
+public/hero-logo.png
+public/tfh-logo.jpg
+
+# Local AI agent skill folders
+.agents/
+.claude/
+agent/
+skills-lock.json
