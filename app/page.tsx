@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProofBar from "@/components/ProofBar";
+import OnsiteSection from "@/components/OnsiteSection";
 import Platforms from "@/components/Platforms";
 import TechStack from "@/components/TechStack";
 import Capabilities from "@/components/Capabilities";
@@ -22,6 +23,7 @@ export default function Home() {
       <main>
         <Hero whatsAppUrl={WA_URL} />
         <ProofBar />
+        <OnsiteSection baseWhatsApp={WHATSAPP_NUMBER} />
         <Platforms />
         <TechStack />
         <Capabilities />

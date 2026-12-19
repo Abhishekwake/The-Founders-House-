@@ -799,6 +799,197 @@ button {
   z-index: 1;
 }
 
+/* Onsite Development USP Section & Animated Collage */
+.onsite-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.onsite-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background-color: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(224, 88, 0, 0.28);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.location-pin-icon {
+  flex-shrink: 0;
+}
+
+.onsite-pillars {
+  margin-top: 28px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.onsite-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.onsite-pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--ring-mid);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.onsite-pillar-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.onsite-pillar-text {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.onsite-collage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.onsite-collage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: repeat(2, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.onsite-slot-top-left {
+  grid-column: 1;
+  grid-row: 1;
+  aspect-ratio: 3 / 2;
+}
+
+.onsite-slot-bottom-left {
+  grid-column: 1;
+  grid-row: 2;
+  aspect-ratio: 3 / 2;
+}
+
+.onsite-slot-tall-right {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  height: 100%;
+}
+
+.onsite-photo-tile {
+  position: relative;
+  border: none;
+  padding: 0;
+  background-color: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px var(--ring-subtle),
+    0 14px 32px -22px var(--card-shadow);
+  transition:
+    box-shadow 320ms var(--ease-out),
+    transform 360ms var(--ease-out);
+}
+
+.onsite-photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.82) brightness(0.9);
+  transform: scale(1);
+  transition:
+    transform 650ms var(--ease-out),
+    filter 420ms var(--ease-out);
+}
+
+.onsite-photo-tile.is-active {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 22px 44px -22px var(--card-shadow);
+}
+
+.onsite-photo-tile.is-active img {
+  filter: saturate(1.06) brightness(1.02);
+  transform: scale(1.045);
+}
+
+.onsite-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.onsite-caption-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.onsite-caption-label svg {
+  color: var(--accent);
+}
+
+.onsite-progress-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.onsite-dot {
+  width: 18px;
+  height: 5px;
+  border-radius: var(--r-pill);
+  border: none;
+  background-color: var(--line-strong);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    width 260ms var(--ease-out),
+    background-color 220ms var(--ease-out);
+}
+
+.onsite-dot.active {
+  width: 34px;
+  background-color: var(--accent);
+}
+
 /* Sticky Card Deck Overlap (all viewports, tuned for desktop & phone) */
 .products-stack {
   margin-top: 36px;
@@ -837,6 +1028,11 @@ button {
 }
 
 @media (max-width: 1024px) {
+  .onsite-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
   .product-stack-slot {
     top: calc(82px + var(--stack-idx, 0) * 12px);
   }
@@ -1793,6 +1989,39 @@ button {
   /* Tighter, cleaner cards on mobile */
   .products-grid {
     gap: 16px;
+  }
+
+  .onsite-collage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+
+  .onsite-slot-top-left {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .onsite-slot-bottom-left {
+    grid-column: 1;
+    grid-row: 2;
+    aspect-ratio: 4 / 3;
+  }
+
+  .onsite-slot-tall-right {
+    grid-column: 2;
+    grid-row: 2;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+
+  .onsite-photo-tile {
+    border-radius: 10px;
+  }
+
+  .onsite-pillar {
+    padding: 13px 0;
   }
 
   .products-stack {

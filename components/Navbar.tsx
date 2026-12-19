@@ -9,6 +9,7 @@ interface NavbarProps {
 }
 
 const navLinks = [
+  { name: "Onsite", href: "#onsite" },
   { name: "Products", href: "#platforms" },
   { name: "Services", href: "#capabilities" },
   { name: "Process", href: "#process" },
