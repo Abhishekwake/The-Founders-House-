@@ -856,6 +856,14 @@ button {
   letter-spacing: 0.04em;
 }
 
+.product-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .product-title {
   font-size: clamp(24px, 2.2vw, 30px);
   font-weight: 800;
@@ -1762,7 +1770,7 @@ button {
     gap: 10px;
   }
 
-  .product-title {
+    .product-title {
     font-size: 20px !important;
   }
 

@@ -1,19 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, ArrowRight, Check } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import CardSpotlight from "./CardSpotlight";
 
 interface ProductItem {
   id: string;
   name: string;
-  tagline: string;
-  industry: string;
+  summary: string;
+  categoryLabel: string;
   category: "saas" | "ops";
-  description: string;
-  features: string[];
-  highlight: string;
+  meta?: string;
   link: string;
   ctaLabel: string;
   visualType: "image" | "toggle" | "browser" | "phones";
@@ -31,19 +29,10 @@ const products: ProductItem[] = [
   {
     id: "ecbill-pos",
     name: "ECBill POS",
-    tagline: "Order, bill, and track profits from one simple screen.",
-    industry: "Restaurants and Cafes",
+    summary: "QR ordering, POS billing, kitchen print, and daily sales.",
+    categoryLabel: "Restaurants",
     category: "saas",
-    description:
-      "Customers scan a QR menu to order, kitchens print tickets automatically, and owners track daily sales and stock in real time.",
-    features: [
-      "QR Menu Ordering",
-      "POS and Kitchen Print",
-      "Stock Tracking",
-      "Staff Permissions",
-      "Daily Profit Reports",
-    ],
-    highlight: "From Rs 599 / month",
+    meta: "From Rs 599/mo",
     link: "https://ecbillpos.com/",
     ctaLabel: "Visit ecbillpos.com",
     visualType: "image",
@@ -54,18 +43,9 @@ const products: ProductItem[] = [
   {
     id: "ecbill-salon",
     name: "ECBill Salon",
-    tagline: "More bookings, fewer phone calls.",
-    industry: "Salons, Barbers and Spas",
+    summary: "Online bookings, stylist slots, and WhatsApp alerts.",
+    categoryLabel: "Salons and Spas",
     category: "saas",
-    description:
-      "Clients pick a service, stylist, and time slot from their phone and pay a small advance. Every booking lands on WhatsApp with zero commission.",
-    features: [
-      "QR Booking Page",
-      "Stylist Time Slots",
-      "Advance Payments",
-      "WhatsApp Alerts",
-    ],
-    highlight: "Live Salon SaaS",
     link: "https://ecbillsalon.in/",
     ctaLabel: "Visit ecbillsalon.in",
     visualType: "toggle",
@@ -78,18 +58,9 @@ const products: ProductItem[] = [
   {
     id: "jr-logistics",
     name: "JR Logistics TMS",
-    tagline: "One booking runs your whole transport office.",
-    industry: "Freight and Fleet",
+    summary: "Digital LRs, GST invoices, and trip tracking in one place.",
+    categoryLabel: "Freight and Fleet",
     category: "ops",
-    description:
-      "Enter a booking once to create the digital LR, GST invoice, trip slip, and pending customer bill in seconds instead of using paper books.",
-    features: [
-      "Digital LR Entry",
-      "GST Invoicing",
-      "Pending Bill Tracker",
-      "Trip Profit View",
-    ],
-    highlight: "Live Client System",
     link: "https://jrlogistics.in/",
     ctaLabel: "Visit jrlogistics.in",
     visualType: "browser",
@@ -101,18 +72,9 @@ const products: ProductItem[] = [
   {
     id: "greenpad-solar",
     name: "GreenPad Solar",
-    tagline: "Customer solar app with tracking and rewards.",
-    industry: "Solar Companies",
+    summary: "Install tracking, referral coins, and maintenance rewards.",
+    categoryLabel: "Solar App",
     category: "ops",
-    description:
-      "A mobile app for a Waaree Solar partner. Customers track rooftop installations, refer friends to earn GreenCoins, and redeem cleaning or maintenance rewards.",
-    features: [
-      "Android and iOS App",
-      "GreenCoins Wallet",
-      "Install Tracking",
-      "Rewards Store",
-    ],
-    highlight: "Mobile App and CRM",
     link: "#contact",
     ctaLabel: "Request Demo",
     visualType: "phones",
@@ -125,18 +87,9 @@ const products: ProductItem[] = [
   {
     id: "prompt-guru",
     name: "PromptGuru",
-    tagline: "Write better AI prompts in seconds.",
-    industry: "AI Web Tool",
+    summary: "Score any prompt and get better AI outputs in seconds.",
+    categoryLabel: "AI Tool",
     category: "saas",
-    description:
-      "Paste any idea to get a clear score, simple tips, and improved prompts you can copy right away. Built for teams learning to get better results from AI.",
-    features: [
-      "Instant AI Score",
-      "Improved Prompts",
-      "Easy Dashboard",
-      "Built with OpenAI",
-    ],
-    highlight: "AI SaaS Product",
     link: "#contact",
     ctaLabel: "Request Demo",
     visualType: "image",
@@ -261,7 +214,7 @@ export default function Platforms() {
 
             <div className="filter-row" role="group" aria-label="Filter products by category">
               {[
-                { label: "All Products (5)", val: "all" as const },
+                { label: "All (5)", val: "all" as const },
                 { label: "SaaS and AI", val: "saas" as const },
                 { label: "Logistics and Solar", val: "ops" as const },
               ].map((btn) => (
@@ -279,33 +232,24 @@ export default function Platforms() {
           </div>
         </Reveal>
 
-        <div style={{ marginTop: "40px" }}>
+        <div style={{ marginTop: "36px" }}>
           {/* Flagship Full-Width Feature: ECBill POS */}
           {flagshipProduct && (
             <Reveal>
               <article id={flagshipProduct.id} className="surface-card flagship-card">
                 <div className="flagship-copy">
                   <div className="product-meta-top">
-                    <span className="product-industry">{flagshipProduct.industry}</span>
-                    <span className="mono-label">{flagshipProduct.highlight}</span>
+                    <span className="product-industry">{flagshipProduct.categoryLabel}</span>
+                    {flagshipProduct.meta && (
+                      <span className="mono-label">{flagshipProduct.meta}</span>
+                    )}
                   </div>
 
-                  <h3 className="product-title" style={{ fontSize: "clamp(26px, 3vw, 38px)" }}>
+                  <h3 className="product-title" style={{ fontSize: "clamp(26px, 3vw, 36px)" }}>
                     {flagshipProduct.name}
                   </h3>
 
-                  <p className="product-tagline">{flagshipProduct.tagline}</p>
-
-                  <p className="product-desc">{flagshipProduct.description}</p>
-
-                  <div className="feature-chips" style={{ marginTop: "4px" }}>
-                    {flagshipProduct.features.map((feat) => (
-                      <span key={feat} className="feature-chip">
-                        <Check size={12} color="var(--accent)" />
-                        <span>{feat}</span>
-                      </span>
-                    ))}
-                  </div>
+                  <p className="product-desc">{flagshipProduct.summary}</p>
 
                   <div className="flagship-cta" style={{ marginTop: "8px" }}>
                     <a
@@ -327,18 +271,18 @@ export default function Platforms() {
             </Reveal>
           )}
 
-          {/* Balanced 2x2 Product Grid (exact cell count: 4 items on All) */}
+          {/* Balanced 2x2 Product Grid */}
           <div className="products-grid">
             {gridProducts.map((item, idx) => {
               const isExternal = item.link.startsWith("http");
               return (
-                <Reveal key={item.id} delayMs={idx * 60}>
-                  <article id={item.id} className="surface-card product-tile" style={{ height: "100%" }}>
+                <Reveal key={item.id} delayMs={idx * 50}>
+                  <article id={item.id} className="surface-card product-tile">
                     <ProductMedia product={item} salonView={salonView} />
 
-                    <div className="product-tile-body">
+                    <div className="product-tile-body" style={{ gap: "8px" }}>
                       <div className="product-meta-top">
-                        <span className="product-industry">{item.industry}</span>
+                        <span className="product-industry">{item.categoryLabel}</span>
                         {item.visualType === "toggle" ? (
                           <div className="view-switch" role="group" aria-label="ECBill Salon preview mode">
                             <button
@@ -359,27 +303,12 @@ export default function Platforms() {
                             </button>
                           </div>
                         ) : (
-                          <span className="mono-label">{item.highlight}</span>
+                          item.meta && <span className="mono-label">{item.meta}</span>
                         )}
                       </div>
 
-                      <h3 className="product-title">{item.name}</h3>
-                      <p className="product-tagline">{item.tagline}</p>
-                      <p className="product-desc">{item.description}</p>
-
-                      <div className="feature-chips">
-                        {item.features.map((feat) => (
-                          <span key={feat} className="feature-chip">
-                            <Check size={12} color="var(--accent)" />
-                            <span>{feat}</span>
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="product-tile-footer">
-                        <span className="mono-label">
-                          {item.visualType === "toggle" ? item.highlight : item.industry}
-                        </span>
+                      <div className="product-title-row">
+                        <h3 className="product-title">{item.name}</h3>
                         <a
                           href={item.link}
                           target={isExternal ? "_blank" : undefined}
@@ -387,9 +316,11 @@ export default function Platforms() {
                           className="inline-link"
                         >
                           <span>{item.ctaLabel}</span>
-                          {isExternal ? <ArrowUpRight size={15} /> : <ArrowRight size={15} />}
+                          {isExternal ? <ArrowUpRight size={14} /> : <ArrowRight size={14} />}
                         </a>
                       </div>
+
+                      <p className="product-desc">{item.summary}</p>
                     </div>
                   </article>
                 </Reveal>
