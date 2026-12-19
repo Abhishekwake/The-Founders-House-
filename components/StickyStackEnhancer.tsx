@@ -12,7 +12,6 @@ export default function StickyStackEnhancer({ containerId, depsKey }: StickyStac
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    const desktopMq = window.matchMedia("(min-width: 1025px)");
     const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const slots = Array.from(container.querySelectorAll<HTMLElement>(".product-stack-slot"));
@@ -27,7 +26,7 @@ export default function StickyStackEnhancer({ containerId, depsKey }: StickyStac
       }
     };
 
-    if (!desktopMq.matches || reducedMq.matches || cards.length < 2) {
+    if (reducedMq.matches || cards.length < 2) {
       resetCards();
       return;
     }
@@ -37,10 +36,13 @@ export default function StickyStackEnhancer({ containerId, depsKey }: StickyStac
 
     const update = () => {
       rafId = 0;
-      if (!desktopMq.matches || reducedMq.matches) {
+      if (reducedMq.matches) {
         resetCards();
         return;
       }
+
+      const maxScaleDrop = window.innerWidth <= 1024 ? 0.045 : 0.06;
+      const maxDim = window.innerWidth <= 1024 ? 0.14 : 0.16;
 
       for (let i = 0; i < slots.length; i++) {
         const card = cards[i];
@@ -57,12 +59,11 @@ export default function StickyStackEnhancer({ containerId, depsKey }: StickyStac
         const nextRect = nextSlot.getBoundingClientRect();
         const cardHeight = Math.max(1, curRect.height);
 
-        // Progress goes 0 -> 1 as next card rises from below current card to overlapping its top
         const overlap = Math.max(0, Math.min(1, (curRect.bottom - nextRect.top) / cardHeight));
-        const eased = overlap * overlap * (3 - 2 * overlap); // smoothstep
+        const eased = overlap * overlap * (3 - 2 * overlap);
 
-        const scale = 1 - eased * 0.06;
-        const dim = eased * 0.16;
+        const scale = 1 - eased * maxScaleDrop;
+        const dim = eased * maxDim;
 
         card.style.setProperty("--stack-scale", scale.toFixed(4));
         card.style.setProperty("--stack-dim", dim.toFixed(4));
@@ -86,7 +87,7 @@ export default function StickyStackEnhancer({ containerId, depsKey }: StickyStac
     );
 
     const onMediaChange = () => {
-      if (!desktopMq.matches || reducedMq.matches) {
+      if (reducedMq.matches) {
         resetCards();
       } else {
         update();
@@ -98,7 +99,6 @@ export default function StickyStackEnhancer({ containerId, depsKey }: StickyStac
 
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
-    desktopMq.addEventListener("change", onMediaChange);
     reducedMq.addEventListener("change", onMediaChange);
 
     return () => {
@@ -106,7 +106,6 @@ export default function StickyStackEnhancer({ containerId, depsKey }: StickyStac
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      desktopMq.removeEventListener("change", onMediaChange);
       reducedMq.removeEventListener("change", onMediaChange);
       resetCards();
     };

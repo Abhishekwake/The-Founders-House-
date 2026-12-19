@@ -799,50 +799,51 @@ button {
   z-index: 1;
 }
 
+/* Sticky Card Deck Overlap (all viewports, tuned for desktop & phone) */
 .products-stack {
   margin-top: 36px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 56px;
+  padding-bottom: 48px;
 }
 
 .product-stack-slot {
-  position: relative;
+  position: sticky;
+  top: calc(96px + var(--stack-idx, 0) * 16px);
+  z-index: calc(10 + var(--stack-idx, 0));
 }
 
-/* Desktop/Laptop Sticky Card Deck Overlap */
-@media (min-width: 1025px) {
-  .products-stack {
-    gap: 56px;
-    padding-bottom: 48px;
-  }
+.product-stack-slot .flagship-card {
+  transform-origin: top center;
+  transform: scale(var(--stack-scale, 1));
+  will-change: transform;
+  box-shadow:
+    0 0 0 1px var(--ring-strong),
+    inset 0 1px 0 var(--card-inset),
+    0 26px 56px -26px var(--card-shadow);
+}
 
+/* Subtle dimming veil as the next card glides over it */
+.product-stack-slot .flagship-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #0b0a09;
+  opacity: var(--stack-dim, 0);
+  pointer-events: none;
+  z-index: 6;
+}
+
+@media (max-width: 1024px) {
   .product-stack-slot {
-    position: sticky;
-    top: calc(96px + var(--stack-idx, 0) * 16px);
-    z-index: calc(10 + var(--stack-idx, 0));
+    top: calc(82px + var(--stack-idx, 0) * 12px);
   }
 
-  .product-stack-slot .flagship-card {
-    transform-origin: top center;
-    transform: scale(var(--stack-scale, 1));
-    will-change: transform;
-    box-shadow:
-      0 0 0 1px var(--ring-strong),
-      inset 0 1px 0 var(--card-inset),
-      0 26px 56px -26px var(--card-shadow);
-  }
-
-  /* Subtle dimming veil as the next card glides over it */
-  .product-stack-slot .flagship-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-color: #0b0a09;
-    opacity: var(--stack-dim, 0);
-    pointer-events: none;
-    z-index: 6;
+  .products-stack {
+    gap: 40px;
+    padding-bottom: 36px;
   }
 }
 
@@ -1796,7 +1797,12 @@ button {
 
   .products-stack {
     margin-top: 24px;
-    gap: 16px;
+    gap: 32px;
+    padding-bottom: 28px;
+  }
+
+  .product-stack-slot {
+    top: calc(74px + var(--stack-idx, 0) * 10px);
   }
 
   .flagship-card,
