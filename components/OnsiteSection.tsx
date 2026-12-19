@@ -2,48 +2,47 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin, Clock, ShieldCheck, ArrowRight } from "lucide-react";
-import Reveal from "./Reveal";
 
 interface OnsiteSectionProps {
   baseWhatsApp: string;
 }
 
-const photos = [
+const slides = [
   {
     src: "/onsite/onsite-team.jpg",
     alt: "Engineers working side by side at an office desk building software",
-    label: "Onsite Engineering",
-    slot: "top-left",
+    label: "Onsite Team",
+    position: "center 35%",
   },
   {
     src: "/onsite/onsite-docs.jpg",
     alt: "Developer reviewing written project agreement and specs beside a laptop",
-    label: "Written Agreement",
-    slot: "bottom-left",
+    label: "Agreement",
+    position: "center 28%",
   },
   {
     src: "/onsite/onsite-pair.jpg",
     alt: "Team members reviewing application code and notes together",
-    label: "Live Collaboration",
-    slot: "tall-right",
+    label: "Collaboration",
+    position: "center 32%",
   },
 ];
 
-const pillars = [
+const highlights = [
   {
     icon: MapPin,
-    title: "Onsite Availability",
-    text: "Our engineers come to your office in Pune, Nagpur, and across India.",
+    title: "Pune and Nagpur",
+    text: "Onsite across India",
   },
   {
     icon: Clock,
-    title: "Hourly or Fixed Pricing",
-    text: "Pay by the hour for ongoing work or agree on one fixed project cost.",
+    title: "Hourly or Fixed",
+    text: "Flexible billing",
   },
   {
     icon: ShieldCheck,
-    title: "Written Agreement and Guarantee",
-    text: "Clear milestones, timelines, full code ownership, and delivery guarantee on paper.",
+    title: "Written Guarantee",
+    text: "Signed agreement",
   },
 ];
 
@@ -61,7 +60,7 @@ export default function OnsiteSection({ baseWhatsApp }: OnsiteSectionProps) {
       (entries) => {
         setInView(entries.some((e) => e.isIntersecting));
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
 
     observer.observe(node);
@@ -73,8 +72,8 @@ export default function OnsiteSection({ baseWhatsApp }: OnsiteSectionProps) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % photos.length);
-    }, 3600);
+      setActive((prev) => (prev + 1) % slides.length);
+    }, 4500);
 
     return () => window.clearInterval(timer);
   }, [inView, paused]);
@@ -84,105 +83,91 @@ export default function OnsiteSection({ baseWhatsApp }: OnsiteSectionProps) {
   )}`;
 
   return (
-    <section id="onsite" ref={sectionRef} className="section">
-      <div className="container">
-        <div className="onsite-grid">
-          {/* Left Copy Column */}
-          <Reveal>
-            <div className="onsite-copy">
-              <div className="location-pill">
-                <MapPin size={14} strokeWidth={2.2} className="location-pin-icon" aria-hidden="true" />
-                <span>Pune - Nagpur, India</span>
-              </div>
+    <section
+      id="onsite"
+      ref={sectionRef}
+      className="onsite-banner"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-label="Onsite development in Pune and Nagpur"
+    >
+      {/* Full-bleed crossfading background photos */}
+      <div className="onsite-bg-stack" aria-hidden="true">
+        {slides.map((slide, idx) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt=""
+            className={active === idx ? "onsite-bg-img active" : "onsite-bg-img"}
+            style={{ objectPosition: slide.position }}
+            loading={idx === 0 ? "eager" : "lazy"}
+          />
+        ))}
+      </div>
 
-              <h2 className="section-h2" style={{ marginTop: "18px" }}>
-                We come to your office and build it with you.
-              </h2>
+      {/* Directional dark scrim for sharp white text contrast in both themes */}
+      <div className="onsite-scrim" aria-hidden="true" />
 
-              <p className="section-lead" style={{ maxWidth: "46ch" }}>
-                Most agencies only send updates over email. Our team sits with you onsite to build your app, backed by a signed agreement and clear delivery guarantee.
-              </p>
+      <div className="container onsite-banner-inner">
+        <div className="onsite-banner-content">
+          <div className="onsite-location-chip">
+            <MapPin size={14} strokeWidth={2.2} aria-hidden="true" />
+            <span>Pune - Nagpur, India</span>
+          </div>
 
-              <div className="onsite-pillars">
-                {pillars.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.title} className="onsite-pillar">
-                      <span className="onsite-pillar-icon" aria-hidden="true">
-                        <Icon size={17} strokeWidth={2} />
-                      </span>
-                      <div>
-                        <h3 className="onsite-pillar-title">{item.title}</h3>
-                        <p className="onsite-pillar-text">{item.text}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+          <h2 className="onsite-banner-title">
+            Our engineers come to your office.
+          </h2>
 
-              <div style={{ marginTop: "28px" }}>
-                <a
-                  href={onsiteWaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  <span>Book Onsite Visit</span>
-                  <ArrowRight size={15} />
-                </a>
-              </div>
-            </div>
-          </Reveal>
+          <p className="onsite-banner-lead">
+            Skip endless emails. We work onsite alongside your team, backed by a signed agreement and delivery guarantee.
+          </p>
 
-          {/* Right Animated 3-Photo Editorial Collage */}
-          <Reveal delayMs={80}>
-            <div
-              className="onsite-collage-wrap"
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
+          <div className="onsite-strip">
+            {highlights.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="onsite-strip-item">
+                  <span className="onsite-strip-icon" aria-hidden="true">
+                    <Icon size={16} strokeWidth={2} />
+                  </span>
+                  <div>
+                    <div className="onsite-strip-title">{item.title}</div>
+                    <div className="onsite-strip-text">{item.text}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="onsite-banner-footer">
+            <a
+              href={onsiteWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-lg onsite-cta-btn"
             >
-              <div className="onsite-collage">
-                {photos.map((photo, idx) => {
-                  const isActive = active === idx;
-                  return (
-                    <button
-                      key={photo.src}
-                      type="button"
-                      onClick={() => setActive(idx)}
-                      className={`onsite-photo-tile onsite-slot-${photo.slot} ${
-                        isActive ? "is-active" : ""
-                      }`}
-                      aria-label={`Highlight photo: ${photo.label}`}
-                      aria-pressed={isActive}
-                    >
-                      <img src={photo.src} alt={photo.alt} loading="lazy" />
-                    </button>
-                  );
-                })}
-              </div>
+              <span>Book Onsite Visit</span>
+              <ArrowRight size={16} />
+            </a>
 
-              {/* Clean external caption & animated progress switcher (no overlays on photos) */}
-              <div className="onsite-caption-bar">
-                <div className="onsite-caption-label">
-                  <MapPin size={13} strokeWidth={2} aria-hidden="true" />
-                  <span>{photos[active].label}</span>
-                </div>
-                <div className="onsite-progress-dots" role="tablist" aria-label="Onsite photo slides">
-                  {photos.map((photo, idx) => (
-                    <button
-                      key={photo.label}
-                      type="button"
-                      role="tab"
-                      aria-selected={active === idx}
-                      aria-label={photo.label}
-                      onClick={() => setActive(idx)}
-                      className={active === idx ? "onsite-dot active" : "onsite-dot"}
-                    />
-                  ))}
-                </div>
-              </div>
+            <div className="onsite-switcher" role="tablist" aria-label="Background photo slides">
+              {slides.map((slide, idx) => (
+                <button
+                  key={slide.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={active === idx}
+                  aria-label={`Show ${slide.label} photo`}
+                  onClick={() => setActive(idx)}
+                  className={active === idx ? "onsite-switch-tab active" : "onsite-switch-tab"}
+                >
+                  <span className="onsite-switch-bar" aria-hidden="true" />
+                  <span className="onsite-switch-label">{slide.label}</span>
+                </button>
+              ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>
