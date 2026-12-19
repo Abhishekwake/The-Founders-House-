@@ -20,8 +20,8 @@
   --ink-dim: #8c867d;
 
   /* Typography */
-  --font-display: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-code: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Shape Consistency Lock */
   --r-card: 16px;
