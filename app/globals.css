@@ -799,13 +799,19 @@ button {
   z-index: 1;
 }
 
+.products-stack {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .flagship-card {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   gap: 44px;
   padding: 36px;
   align-items: center;
-  margin-bottom: 24px;
 }
 
 .products-grid {
@@ -1748,8 +1754,9 @@ button {
     gap: 16px;
   }
 
-  .flagship-card {
-    margin-bottom: 16px;
+  .products-stack {
+    margin-top: 24px;
+    gap: 16px;
   }
 
   .flagship-card,
