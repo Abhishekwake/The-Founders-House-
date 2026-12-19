@@ -6,17 +6,17 @@ import { Sun, Moon } from "lucide-react";
 type Theme = "dark" | "light";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const current = document.documentElement.getAttribute("data-theme");
-    setTheme(current === "light" ? "light" : "dark");
+    setTheme(current === "dark" ? "dark" : "light");
     setMounted(true);
   }, []);
 
   const toggle = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+    const next: Theme = theme === "light" ? "dark" : "light";
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     try {
@@ -26,7 +26,7 @@ export default function ThemeToggle() {
     }
   };
 
-  const isLight = mounted && theme === "light";
+  const isLight = !mounted || theme === "light";
 
   return (
     <button

@@ -165,7 +165,7 @@ export default function Hero3DScene() {
     let geo = buildGeometry(compact);
     let projected: Projected[] = new Array(geo.vertices.length);
 
-    let isLight = document.documentElement.getAttribute("data-theme") === "light";
+    let isLight = document.documentElement.getAttribute("data-theme") !== "dark";
     let rafId = 0;
     let isVisible = true;
     let isTabActive = !document.hidden;
@@ -394,7 +394,7 @@ export default function Hero3DScene() {
     );
 
     const themeObserver = new MutationObserver(() => {
-      isLight = document.documentElement.getAttribute("data-theme") === "light";
+      isLight = document.documentElement.getAttribute("data-theme") !== "dark";
       if (prefersReduced || !rafId) {
         drawFrame(0);
       }
